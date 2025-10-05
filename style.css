@@ -1,0 +1,154 @@
+:root {
+    --green: #00a84b;
+    --red: #d00000;
+    --yellow: #ffc300;
+    --blue: #0077b6;
+    --light-green: #00ff73;
+    --light-red: #ff3c3c;
+    --light-yellow: #ffd60a;
+    --light-blue: #00b4d8;
+    --background-dark: #2c2c2c;
+    --background-light: #4a4a4a;
+    --text-light: #f5f5f5;
+    --border-color: #1e1e1e;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, var(--background-light) 0%, var(--background-dark) 100%);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.simon-board {
+    position: relative;
+    width: clamp(320px, 65vmin, 500px);
+    height: clamp(320px, 65vmin, 500px);
+    background: linear-gradient(145deg, #3f3f3f, #1a1a1a);
+    border-radius: 50%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 25px;
+    padding: 25px;
+    border: 5px solid var(--border-color);
+    box-shadow: 
+        0 25px 50px rgba(0,0,0,0.6), 
+        inset 0 5px 15px rgba(255,255,255,0.15),
+        inset 0 -10px 20px rgba(0,0,0,0.5);
+}
+
+.center-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45%;
+    height: 45%;
+    background: linear-gradient(145deg, #4a4a4a, #2c2c2c);
+    border-radius: 50%;
+    border: 25px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 3px 8px rgba(0,0,0,0.5);
+}
+
+.center-hub h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.5rem, 6vmin, 3rem);
+    margin: 0;
+    color: var(--text-light);
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--light-blue);
+}
+
+#level-display {
+    font-size: clamp(1.2rem, 4vmin, 2rem);
+    font-weight: 600;
+    margin-top: 0.5rem;
+    color: #f0f0f0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+}
+
+.simon-btn {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.1s ease-in-out;
+    box-shadow: inset 0 8px 15px rgba(0,0,0,0.4), inset 0 -4px 8px rgba(255,255,255,0.1);
+}
+
+.simon-btn:active:not(:disabled) {
+    transform: scale(0.97);
+    box-shadow: inset 0 4px 10px rgba(0,0,0,0.6);
+}
+
+.simon-btn.green { background-color: var(--green); border-top-left-radius: 100%; }
+.simon-btn.red { background-color: var(--red); border-top-right-radius: 100%; }
+.simon-btn.yellow { background-color: var(--yellow); border-bottom-left-radius: 100%; }
+.simon-btn.blue { background-color: var(--blue); border-bottom-right-radius: 100%; }
+
+.simon-btn.active.green { background-color: var(--light-green); box-shadow: 0 0 30px var(--light-green); }
+.simon-btn.active.red { background-color: var(--light-red); box-shadow: 0 0 30px var(--light-red); }
+.simon-btn.active.yellow { background-color: var(--light-yellow); box-shadow: 0 0 30px var(--light-yellow); }
+.simon-btn.active.blue { background-color: var(--light-blue); box-shadow: 0 0 30px var(--light-blue); }
+
+.simon-board.unclickable {
+    pointer-events: none;
+}
+
+#start-btn {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: 3px solid #1a1a1a;
+    background: linear-gradient(145deg, #f0f0f0, #cccccc);
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2), inset 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+#start-btn:hover {
+    background: linear-gradient(145deg, #ffffff, #d9d9d9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 -2px 5px rgba(0,0,0,0.2);
+}
+
+#start-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 2px 5px rgba(0,0,0,0.4);
+}
+
+#message {
+    font-size: 1.5rem;
+    font-weight: 600;
+    min-height: 2rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.game-over {
+    animation: gameOverFlash 0.7s ease;
+}
+
+@keyframes gameOverFlash {
+    0%, 100% { background: radial-gradient(circle, var(--background-light) 0%, var(--background-dark) 100%); }
+    50% { background-color: var(--red); }
+}
+

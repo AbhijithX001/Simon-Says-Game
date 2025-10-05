@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simon Says</title>
+    <!-- Google Fonts for a modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <div id="message">Press Start to Play!</div>
+        <div class="simon-board" id="simon-board">
+            <div class="center-hub">
+                <h1>SIMON</h1>
+                <div id="level-display">-</div>
+            </div>
+            <button class="simon-btn green" data-color="green"></button>
+            <button class="simon-btn red" data-color="red"></button>
+            <button class="simon-btn yellow" data-color="yellow"></button>
+            <button class="simon-btn blue" data-color="blue"></button>
+        </div>
+        <button id="start-btn">Start Game</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
