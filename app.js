@@ -11,7 +11,7 @@ let level = 0;
 let isGameRunning = false;
 let isPlayerTurn = false;
 
-let synth; // Declare synth, but don't initialize it yet.
+let synth; 
 const sounds = {
     green: 'C4',
     red: 'E4',
@@ -24,7 +24,7 @@ startBtn.addEventListener('click', startGame);
 simonBoard.addEventListener('click', handlePlayerInput);
 
 async function startGame() {
-    // Try to initialize audio only on the first start, if it hasn't been already.
+   
     if (typeof Tone !== 'undefined' && !synth) {
         try {
             await Tone.start();
@@ -32,7 +32,7 @@ async function startGame() {
             console.log("Audio context started successfully.");
         } catch (e) {
             console.error("Could not start audio. Game will run without sound.", e);
-            // If it fails, synth remains undefined, and the game will proceed silently.
+          
         }
     }
 
@@ -115,7 +115,7 @@ function gameOver() {
     isGameRunning = false;
     isPlayerTurn = false;
     
-    // Only play sound if the synth was successfully created.
+   
     if (synth) {
         synth.triggerAttackRelease(sounds.error, '0.5s');
     }
@@ -137,7 +137,7 @@ function activateButton(color) {
     if (button) {
         button.classList.add('active');
         
-        // Only play sound if the synth was successfully created.
+       
         if (synth) {
             synth.triggerAttackRelease(sounds[color], '0.4s');
         }
